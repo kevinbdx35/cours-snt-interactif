@@ -26,18 +26,14 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: cours-snt-interactif/package-lock.json
 
       - name: Install dependencies
-        working-directory: cours-snt-interactif
         run: npm ci
 
       - name: Type check
-        working-directory: cours-snt-interactif
         run: npm run typecheck
 
       - name: Build
-        working-directory: cours-snt-interactif
         run: npm run build
         env:
           NODE_ENV: production
@@ -50,7 +46,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: cours-snt-interactif/dist
+          path: dist
 
   deploy:
     environment:
